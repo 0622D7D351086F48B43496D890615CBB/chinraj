@@ -1,0 +1,20 @@
+import pandas as vs
+import matplotlib.pyplot as cin
+cr = vs.read_excel('gender_submission.xlsx')
+print(cr.head(40))
+cr.rename(columns= {"PassengerId":"Number"},inplace=True)
+print(cr)
+filter=cr[cr["Survived"]==1]
+print(filter)
+Total_Pass = cr["Survived"].value_counts()
+total = len(cr)
+a = Total_Pass[0]
+perc = (a / total) * 100
+print(f"Percentage of non-survivors is: {perc:.2f}%")
+Total_Pass.plot(kind = 'bar',color = ["blue","Green"])
+cin.xlabel("Survived people")
+cin.ylabel("Non-Survived people")
+cin.title("Survived passenger in the flight")
+cin.xticks(rotation = 0)
+cin.yticks(rotation = 18)
+cin.show()
